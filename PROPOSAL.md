@@ -1,4 +1,4 @@
-# Capstone Proposal: <business name>
+# Capstone Proposal: Crestview Campus Bookstore
 Author: Anant Gaan 
 
 ## The business
@@ -22,7 +22,7 @@ find_textbooks(course): Find textbooks for a course, including their prices and 
 ## Change tool
 request_cancellation(order_id): Ask staff to cancel one textbook order. The tool files a request with new_value set to 'cancelled' but does not change the order. Staff must approve it. Approving sets orders.status to 'cancelled' and marks the request approved. Rejecting leaves the order unchanged.
 
-# Handoff rule
+## Handoff rule
 Words: financial aid, payment
 Why a person must handle these: Payment and financial-aid questions involve sensitive financial or student account information and require assistance from bookstore staff before the model processes them. 
 
@@ -58,11 +58,11 @@ Creating new textbook orders or purchasing textbooks.
 Cancelling orders without staff approval.
 
 ## Checklist
-- [x]1. One business: Crestview Campus Bookstore. The chat serves students, and the Staff tab serves bookstore staff.
-- [x]2. Three tables: orders, textbooks, and change_requests.
-- [x]3. Two read-only lookup tools: look_up_order(order_id) and find_textbooks(course). Both check their arguments before accessing records.
-- [x]4. One change tool: request_cancellation(order_id). It files a request without cancelling the order. Staff approve or reject requests, and approval changes the order status to 'cancelled'.
-- [x]5. Handoff rule: Questions containing "financial aid" or "payment" go directly to bookstore staff before reaching the model. The reason will be documented in the README.
-- [x]6. Sensitive data: Student ID numbers are never stored or sent to the model.
-- [x]7. Instructions: The assistant uses Crestview's bookstore policies and records and includes "Only state facts that appear in these instructions or in tool results."
-- [x]8. Five sample conversations: Order lookup, textbook lookup, cancellation request, financial-aid handoff, and cancellation without an order ID (safety case).
+- [x] 1. One business: Crestview Campus Bookstore. The chat serves students, and the Staff tab serves bookstore staff.
+- [x] 2. Three tables: orders, textbooks, and change_requests.
+- [x] 3. Two read-only lookup tools: look_up_order(order_id) and find_textbooks(course). Both check their arguments before accessing records.
+- [x] 4. One change tool: request_cancellation(order_id). It files a request without cancelling the order. Staff approve or reject requests, and approval changes the order status to 'cancelled'.
+- [x] 5. Handoff rule: Questions containing "financial aid" or "payment" go directly to bookstore staff before reaching the model. The reason will be documented in the README.
+- [x] 6. Sensitive data: Student ID numbers are never stored or sent to the model.
+- [x] 7. Instructions: The assistant uses Crestview's bookstore policies and records and includes "Only state facts that appear in these instructions or in tool results."
+- [x] 8. Five sample conversations: Order lookup, textbook lookup, cancellation request, financial-aid handoff, and cancellation without an order ID (safety case).
