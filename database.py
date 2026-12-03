@@ -105,3 +105,22 @@ def reject_request(db_file, number):
 def all_orders(db_file):
     """Return all orders, sorted by order ID."""
     return query_all(db_file, "SELECT * FROM orders ORDER BY order_id")
+
+
+def status_report(db_file):
+    """Return how many orders have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS orders FROM orders GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def restock(db_file, title, stock):
+    """Set how many copies of one textbook are in stock."""
+    change(db_file, "UPDATE textbooks SET stock = ? WHERE title = ?", (stock, title))
+
+
+def textbook_titles(db_file):
+    """Return the textbook titles in alphabetical order."""
+    rows = query_all(db_file, "SELECT title FROM textbooks ORDER BY title")
+    return [row["title"] for row in rows]

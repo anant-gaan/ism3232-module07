@@ -54,3 +54,25 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.find_order(db_file, "B400")["status"] == "ready for pickup"
     assert database.approve_request(db_file, 1) == "Request 1 is already rejected."
     assert database.waiting_requests(db_file) == []
+
+
+def test_status_report_counts_orders(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    assert report == [
+        {"status": "ordered", "orders": 3},
+        {"status": "ready for pickup", "orders": 3},
+    ]
+
+
+def test_restock(tmp_path):
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "Intro to Accounting", 15)
+    assert database.find_textbooks(db_file, "ACG2021")[0]["stock"] == 15
+
+
+def test_restock_leaves_other_rows_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "Intro to Accounting", 15)
+    assert database.find_textbooks(db_file, "ACG2021")[0]["stock"] == 15
+    assert database.find_textbooks(db_file, "MAR3023")[0]["stock"] == 2
