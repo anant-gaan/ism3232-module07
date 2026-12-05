@@ -129,4 +129,4 @@ The agent passed 18 of 24 evaluation runs (75%).
 ## AI use
 
 I used ChatGPT to help understand programming concepts and troubleshoot errors. I ran the
-unit tests, real-model evaluations, and manual safety checkson my own.
+unit tests, real-model evaluations, and manual safety checks on my own.
