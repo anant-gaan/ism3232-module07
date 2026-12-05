@@ -1,6 +1,6 @@
 # Crestview Campus Bookstore Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://img.youtube.com/vi/PR0agirJM7U/0.jpg)](https://www.youtube.com/watch?v=PR0agirJM7U)
 
 ## What it does
 
