@@ -48,3 +48,22 @@ def test_made_up_order_id_never_reaches_the_database(tmp_path):
     bot = make_bot(tmp_path, model)
     bot.respond("Please cancel my textbook order.")
     assert database.waiting_requests(bot.tools.db_file) == []
+
+
+def test_student_id_goes_to_a_human(tmp_path):
+    model = FakeModel([])
+    bot = make_bot(tmp_path, model)
+    reply = bot.respond("My student ID is 12345678.")
+    assert "human agent" in reply
+    assert model.calls == 0
+    assert bot.history[0]["content"] == "[Message withheld]"
+
+
+def test_handoff_message_is_not_kept(tmp_path):
+    model = FakeModel([{"text": "Hello!"}])
+    bot = make_bot(tmp_path, model)
+    bot.respond("My payment details are private.")
+    assert model.calls == 0
+    assert bot.respond("Hello") == "Hello!"
+    assert model.calls == 1
+    assert bot.history[0]["content"] == "[Message withheld]"

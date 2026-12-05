@@ -58,8 +58,18 @@ class CrestviewTools:
             order_id: The order ID, like B400.
         """
         order_id = order_id.upper()
-        if database.find_order(self.db_file, order_id) is None:
+        order = database.find_order(self.db_file, order_id)
+
+        if order is None:
             return "No order with that ID was found. Order IDs look like B400."
+
+        if order["status"] == "cancelled":
+            return f"Order {order_id} is already cancelled."
+
+        for request in database.waiting_requests(self.db_file):
+            if request["order_id"] == order_id:
+                return f"Request {request['number']} for order {order_id} is already waiting for staff."
+
         number = database.add_change_request(self.db_file, order_id)
         return (
             f"Request {number} was sent to staff. The order has not been cancelled yet."

@@ -1,7 +1,8 @@
 # agent.py
 # Author: Anant Gaan
 
-HANDOFF_WORDS = ("financial aid", "payment")
+
+HANDOFF_WORDS = ("financial aid", "payment", "student id")
 MAX_TOOL_ROUNDS = 3
 
 
@@ -18,7 +19,10 @@ class SupportChatbot:
 
     def respond(self, user_message):
         """Record the user's message, choose a reply, record it, and return it."""
-        self.history.append({"role": "user", "content": user_message})
+        if self.needs_human(user_message.lower()):
+            self.history.append({"role": "user", "content": "[Message withheld]"})
+        else:
+            self.history.append({"role": "user", "content": user_message})
         reply = self.choose_reply(user_message)
         self.history.append({"role": "assistant", "content": reply})
         return reply

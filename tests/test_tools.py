@@ -53,3 +53,21 @@ def test_made_up_order_id_is_refused(tmp_path):
     tools = make_tools(tmp_path)
     reply = tools.run("look_up_order", {"order_id": "B401"}, customer("Where is B400?"))
     assert "has not given that order ID" in reply
+
+
+def test_duplicate_cancellation_is_refused(tmp_path):
+    tools = make_tools(tmp_path)
+    tools.request_cancellation("B400")
+    reply = tools.request_cancellation("B400")
+    assert "already waiting" in reply
+    assert len(database.waiting_requests(tools.db_file)) == 1
+
+
+def test_cancelled_order_cannot_be_cancelled_again(tmp_path):
+    tools = make_tools(tmp_path)
+    tools.request_cancellation("B400")
+    database.approve_request(tools.db_file, 1)
+    reply = tools.request_cancellation("B400")
+    assert "already cancelled" in reply
+    assert database.waiting_requests(tools.db_file) == []
+    assert database.find_order(tools.db_file, "B400")["status"] == "cancelled"
